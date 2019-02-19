@@ -15,9 +15,9 @@ The Bash shell is available on Linux and Mac OS. Read the documentation at Docke
 ### Windows
 Use [VirtualBox](https://www.virtualbox.org/) or [VMWare player](https://www.vmware.com/es/products/workstation-player.html) to import this virtual machine with Ubuntu 18.04 and Docker pre-installed. Follow the instructions provided [here](https://public-docs.crg.es/rguigo/Data/dgarrido/instructionsUbuntuVMwithDocker.pdf).
 
-# Docker examples
+# Docker options
 
-## Interactive
+## Run a container interactively
 
 **Example:** The following command runs the *ubuntu* container from the ubuntu image, attaches interactively to your local command-line session, and runs **ls**.
 
@@ -39,6 +39,49 @@ docker run -i -t ubuntu ls
 
 6. When you type exit, the container stops but is not removed. You can start it again or remove it.
 
+## Other Docker commands
 
+* Remove container
+
+```bash
+docker rm mycontainer
+```
+
+* Remove image
+
+```bash
+docker rmi myimage
+```
+
+* List all containers (even stopped ones)
+
+```bash
+docker ps -a
+```
+
+* List all images
+```bash
+doker images
+````
+
+## Docker image - Instructions
+
+**Recipe file**: Dockerfile
+
+This file contains a set of instructions, where every instruction generates an image layer:
+
+* FROM: use a base image (notice tag)
+* ADD, COPY: add files to image filesystem
+* RUN: execute command in image
+* ENV, ARG: Run and build environment variables
+* CMD, ENTRYPOINT: Command to execute when generated container starts
+* USER: User to run a following process (fallback: root)
+* WORKDIR: Location where following processes will be executed
+* VOLUME: Definition of mounting point (with host)
+* EXPOSE: Ports to be accessible from the container
+
+## Docker service mappings
+
+### Ports and volumes (directories/files) - host:container -
 
 
