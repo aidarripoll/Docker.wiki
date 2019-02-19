@@ -153,6 +153,17 @@ docker inspect image
 
 ### 2.2.1. BLAST example
 
+**Alignment of sequences**
+
+Let's download sequences in a directory (e. g., /db/test), which has to be previously created in your local.
+
+```bash
+mkdir db/test
+cd /db/test
+curl https://www.uniprot.org/uniprot/O75976.fasta -o O75976.fasta
+curl https://www.uniprot.org/uniprot/Q90240.fasta -o Q90240.fasta
+```
+
 **1. Write a Dockerfile (Instructions)**
 
 This *recipe* file (**Dockerfile**) contains a set of instructions, where every instruction generates an image layer:
@@ -186,7 +197,7 @@ RUN set -x; rm -rf /var/lib/apt/lists/*
 
 **1.2. Dockerfile.volume.stretch**
 
-Consider **docker service mappings**: Ports and volumes (directories/files) host:container
+Consider **docker service mappings**: Ports and volumes (directories/files) -host:container-. We need to have /blastdb VOLUME defined in the Dockerfile recipe (Dockerfile.volume.stretch)
 
 ```
 FROM debian:stretch
@@ -207,12 +218,14 @@ RUN apt-get clean
 RUN set -x; rm -rf /var/lib/apt/lists/*
 ```
 
-
 **2. Build docker image**
+
+* Using **Dockerfile.simple**, and tagged as blast-debian:
 
 ```bash
 docker build -t blast-debian -f Dockerfile.simple .
 ```
+* Using **Dockerfile.volume.stretch**, and tagged as blast-debian:stretch:
 
 ```bash
 docker build -t blast-debian:stretch -f Dockerfile.volume.stretch .
@@ -227,6 +240,26 @@ docker images
 ```
 
 **4. Run your images**
+
+* Using **Dockerfile.simple**, and tagged as blast-debian:
+
+```bash
+docker run debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta
+
+docker run debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta > out.blast
+
+docker run debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
+```
+
+* Using **Dockerfile.volume.stretch**, and tagged as blast-debian:stretch:
+
+```bash
+docker run -v /db/test:/blastdb debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta
+
+docker run -v /db/test:/blastdb debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta > out.blast
+
+docker run -v /db/test:/blastdb debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
+```
 
 ### 2.2.2. RStudio server example
 
