@@ -17,7 +17,7 @@ Use [VirtualBox](https://www.virtualbox.org/) or [VMWare player](https://www.vmw
 
 # 2. Docker tutorial
 
-## 2.1 Docker basics
+## 2.1. Docker basics
 
 ### Run a container from a build image
 
@@ -90,9 +90,9 @@ Execute on a running container interactively:
 docker exec -ti mycontainer /bin/bash
 ````
 
-## Other Docker commands
+### Other Docker commands
 
-### Containers actions
+**Containers actions**
 
 * List runninng containers
 
@@ -129,7 +129,7 @@ It is not possible to remove a container if you had not stop it before.
 docker rm mycontainer
 ```
 
-### Image actions
+**Image actions**
 
 * Remove image
 
