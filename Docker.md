@@ -17,7 +17,7 @@ Use [VirtualBox](https://www.virtualbox.org/) or [VMWare player](https://www.vmw
 
 # Docker options
 
-## Run a container interactively
+## Run a container from a build image
 
 **Example:** The following command runs the *ubuntu* container from the ubuntu image, attaches interactively to your local command-line session, and runs **ls**.
 
@@ -39,24 +39,89 @@ docker run -i -t ubuntu ls
 
 6. When you type exit, the container stops but is not removed. You can start it again or remove it.
 
+## Run a container interactively
+
+```bash
+docker run -ti --name mycontainer ubuntu /bin/bash
+````
+
+## Run container in background and print container ID (detach
+
+```bash
+docker run -d --name mycontainer2 ubuntu tail -f /dev/null
+````
+
+## Execute on a running container
+
+Run the container (in detached mode and in the terminal):
+
+```bash
+docker run -t -d --name mycontainer ubuntu /bin/bash
+````
+
+Confirm that the container is running:
+
+```bash
+docker ps
+````
+
+Execute on a running container:
+
+```bash
+docker exec mycontainer echo "Hello"
+````
+
+Execute on a running container interactively:
+
+```bash
+docker exec -ti mycontainer /bin/bash
+````
+
 ## Other Docker commands
 
-* Remove container
+### Containers actions
+
+* List runninng containers
 
 ```bash
-docker rm mycontainer
-```
-
-* Remove image
-
-```bash
-docker rmi myimage
+docker ps
 ```
 
 * List all containers (even stopped ones)
 
 ```bash
 docker ps -a
+```
+
+* Log and info of container
+
+```bash
+docker log mycontainer
+docker inspect mycontainer
+````
+
+* Status actions on containers
+
+```bash
+docker stop mycontainer
+docker start mycontainer
+docker restart mycontainer
+```
+
+* Remove container
+
+It is not possible to remove a container if you had not stop it before.
+
+```bash
+docker rm mycontainer
+```
+
+### Image actions
+
+* Remove image
+
+```bash
+docker rmi myimage
 ```
 
 * List all images
