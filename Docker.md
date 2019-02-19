@@ -138,13 +138,21 @@ docker rmi myimage
 ```
 
 * List all images
+
 ```bash
-doker images
+docker images
 ````
 
-### Docker service mappings
+* Inspect image
 
-**Ports and volumes (directories/files)** host:container
+```bash
+docker inspect image
+```
+
+### Docker service mappings: Ports and volumes (directories/files) host:container
+
+**BLAST EXAMPLE**
+
 
 ## 2.2. Docker image - Instructions (Dockerfile)
 
