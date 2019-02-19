@@ -158,7 +158,7 @@ docker inspect image
 Let's download sequences in a directory (e. g., /db/test), which has to be previously created in your local.
 
 ```bash
-mkdir db/test
+mkdir -p db/test
 cd /db/test
 curl https://www.uniprot.org/uniprot/O75976.fasta -o O75976.fasta
 curl https://www.uniprot.org/uniprot/Q90240.fasta -o Q90240.fasta
