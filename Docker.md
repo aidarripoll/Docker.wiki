@@ -15,7 +15,30 @@ The Bash shell is available on Linux and Mac OS. Read the documentation at Docke
 ### Windows
 Use [VirtualBox](https://www.virtualbox.org/) or [VMWare player](https://www.vmware.com/es/products/workstation-player.html) to import this virtual machine with Ubuntu 18.04 and Docker pre-installed. Follow the instructions provided [here](https://public-docs.crg.es/rguigo/Data/dgarrido/instructionsUbuntuVMwithDocker.pdf).
 
+# Docker examples
+
+## Interactive
+
+**Example:** The following command runs the *ubuntu* container from the ubuntu image, attaches interactively to your local command-line session, and runs **ls**.
+
 ```bash
-docker run hello-world
+docker run -i -t ubuntu ls
 ```
+
+**Considerations**:
+
+1. If you do not have the ubuntu image locally, Docker pulls it from your configured registry (as if you had run docker pull manually).
+
+2. Docker creates a new container (as if you had run docker create manually).
+
+3. Docker allocates a read-write filesystem to the container, as its final layer. This allows a running container to create or modify files and directories in its local filesystem.
+
+4. Docker creates a network interface to connect the container to the default network, since you did not specify any networking options. This includes assigning an IP address to the container. By default, containers can connect to external networks using the host machine’s network connection.
+
+5. Docker starts the container and executes ls. Because the container is running interactively (-i) and attached to your terminal (-t), you can provide input using your keyboard while the output is printed to your terminal. Within the container, you have root permissions.
+
+6. When you type exit, the container stops but is not removed. You can start it again or remove it.
+
+
+
 
