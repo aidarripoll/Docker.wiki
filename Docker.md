@@ -169,12 +169,54 @@ This *recipe* file (**Dockerfile**) contains a set of instructions, where every 
 
 **1.1. Dockerfile.simple**
 
-**1.2. Dockerfile.volume**
+```
+FROM debian
 
-Consider docker service mappings: Ports and volumes (directories/files) host:container
+# File Author / Maintainer
+MAINTAINER Aida Ripoll Cladellas <aida.ripoll@crg.eu> 
+
+RUN apt-get update
+
+RUN apt-get install -y ncbi-blast+;
+
+# Clean cache
+RUN apt-get clean
+RUN set -x; rm -rf /var/lib/apt/lists/*
+```
+
+**1.2. Dockerfile.volume.stretch**
+
+Consider **docker service mappings**: Ports and volumes (directories/files) host:container
+
+```
+FROM debian:stretch
+
+# File Author / Maintainer
+MAINTAINER Aida Ripoll Cladellas <aida.ripoll@crg.eu> 
+
+RUN apt-get update
+
+RUN apt-get install -y ncbi-blast+;
+
+# Default location of BLAST databases
+VOLUME /blastdb
+ENV BLASTDB /blastdb
+
+# Clean cache
+RUN apt-get clean
+RUN set -x; rm -rf /var/lib/apt/lists/*
+```
 
 
-**2. Build docker image **
+**2. Build docker image**
+
+```bash
+docker build -t blast-debian -f Dockerfile.simple .
+```
+
+```bash
+docker build -t blast-debian:stretch -f Dockerfile.volume.stretch .
+```
 
 *Important*: If you see ‘no permission’ error, try to prefix above command with ‘sudo’ as shown in above snapshot.
 
