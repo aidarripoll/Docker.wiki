@@ -15,9 +15,11 @@ The Bash shell is available on Linux and Mac OS. Read the documentation at Docke
 ### Windows
 Use [VirtualBox](https://www.virtualbox.org/) or [VMWare player](https://www.vmware.com/es/products/workstation-player.html) to import this virtual machine with Ubuntu 18.04 and Docker pre-installed. Follow the instructions provided [here](https://public-docs.crg.es/rguigo/Data/dgarrido/instructionsUbuntuVMwithDocker.pdf).
 
-# Docker options
+# 2. Docker tutorial
 
-## Run a container from a build image
+## 2.1 Docker basics
+
+### Run a container from a build image
 
 **Example:** The following command runs the *ubuntu* container from the ubuntu image, attaches interactively to your local command-line session, and runs **ls**.
 
@@ -39,19 +41,30 @@ docker run -i -t ubuntu ls
 
 6. When you type exit, the container stops but is not removed. You can start it again or remove it.
 
-## Run a container interactively
+### Download an image (examples)
+
+```bash
+docker pull ubuntu
+docker pull debian
+docker pull debian:stretch
+docker pull centos:7
+docker pull rocker/r-ver:3.5.1
+docker pull continuumio/miniconda:4.5.4
+````
+
+### Run a container interactively
 
 ```bash
 docker run -ti --name mycontainer ubuntu /bin/bash
 ````
 
-## Run container in background and print container ID (detach
+### Run container in background and print container ID (detach
 
 ```bash
 docker run -d --name mycontainer2 ubuntu tail -f /dev/null
 ````
 
-## Execute on a running container
+### Execute on a running container
 
 Run the container (in detached mode and in the terminal):
 
@@ -129,11 +142,13 @@ docker rmi myimage
 doker images
 ````
 
-## Docker image - Instructions
+### Docker service mappings
 
-**Recipe file**: Dockerfile
+**Ports and volumes (directories/files)** host:container
 
-This file contains a set of instructions, where every instruction generates an image layer:
+## 2.2. Docker image - Instructions (Dockerfile)
+
+This *recipe* file (**Dockerfile**) contains a set of instructions, where every instruction generates an image layer:
 
 * FROM: use a base image (notice tag)
 * ADD, COPY: add files to image filesystem
@@ -145,8 +160,5 @@ This file contains a set of instructions, where every instruction generates an i
 * VOLUME: Definition of mounting point (with host)
 * EXPOSE: Ports to be accessible from the container
 
-## Docker service mappings
-
-### Ports and volumes (directories/files) - host:container -
 
 
