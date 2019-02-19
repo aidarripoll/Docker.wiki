@@ -149,12 +149,11 @@ docker images
 docker inspect image
 ```
 
-### Docker service mappings: Ports and volumes (directories/files) host:container
+## 2.2. Build your own Docker image 
 
-**BLAST EXAMPLE**
+### 2.2.1. BLAST example
 
-
-## 2.2. Docker image - Instructions (Dockerfile)
+**1. Write a Dockerfile (Instructions)**
 
 This *recipe* file (**Dockerfile**) contains a set of instructions, where every instruction generates an image layer:
 
@@ -167,6 +166,28 @@ This *recipe* file (**Dockerfile**) contains a set of instructions, where every 
 * WORKDIR: Location where following processes will be executed
 * VOLUME: Definition of mounting point (with host)
 * EXPOSE: Ports to be accessible from the container
+
+**1.1. Dockerfile.simple**
+
+**1.2. Dockerfile.volume**
+
+Consider docker service mappings: Ports and volumes (directories/files) host:container
+
+
+**2. Build docker image **
+
+*Important*: If you see ‘no permission’ error, try to prefix above command with ‘sudo’ as shown in above snapshot.
+
+**3. Check your latest build** 
+
+```bash
+docker images
+```
+
+**4. Run your images**
+
+### 2.2.2. RStudio server example
+
 
 
 
