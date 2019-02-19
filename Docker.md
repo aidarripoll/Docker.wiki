@@ -244,11 +244,11 @@ docker images
 * Using **Dockerfile.simple**, and tagged as blast-debian:
 
 ```bash
-docker run debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta
+docker run debian blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta
 
-docker run debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta > out.blast
+docker run debianblastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta > out.blast
 
-docker run debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
+docker run debian blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
 ```
 
 * Using **Dockerfile.volume.stretch**, and tagged as blast-debian:stretch:
