@@ -178,26 +178,9 @@ This *recipe* file (**Dockerfile**) contains a set of instructions, where every 
 * VOLUME: Definition of mounting point (with host)
 * EXPOSE: Ports to be accessible from the container
 
-**1.1. Dockerfile.simple**
+**Dockerfile.volume.stretch**
 
-```
-FROM debian
-
-# File Author / Maintainer
-MAINTAINER Aida Ripoll Cladellas <aida.ripoll@crg.eu> 
-
-RUN apt-get update
-
-RUN apt-get install -y ncbi-blast+;
-
-# Clean cache
-RUN apt-get clean
-RUN set -x; rm -rf /var/lib/apt/lists/*
-```
-
-**1.2. Dockerfile.volume.stretch**
-
-Consider **docker service mappings**: Ports and volumes (directories/files) -host:container-. We need to have /blastdb VOLUME defined in the Dockerfile recipe (Dockerfile.volume.stretch)
+Consider **docker service mappings**: Ports and volumes (directories/files) -host:container-. We need to have /blastdb VOLUME defined in the Dockerfile recipe (**Dockerfile.volume.stretch**)
 
 ```
 FROM debian:stretch
@@ -220,18 +203,12 @@ RUN set -x; rm -rf /var/lib/apt/lists/*
 
 **2. Build docker image**
 
-* Using **Dockerfile.simple**, and tagged as blast-debian:
-
-```bash
-docker build -t blast-debian -f Dockerfile.simple .
-```
 * Using **Dockerfile.volume.stretch**, and tagged as blast-debian:stretch:
 
 ```bash
 docker build -t blast-debian:stretch -f Dockerfile.volume.stretch .
 ```
-
-*Important*: If you see ‘no permission’ error, try to prefix above command with ‘sudo’ as shown in above snapshot.
+*Important*: If you see ‘no permission’ error, try to prefix above command with ‘sudo’.
 
 **3. Check your latest build** 
 
@@ -241,25 +218,13 @@ docker images
 
 **4. Run your images**
 
-* Using **Dockerfile.simple**, and tagged as blast-debian:
-
-```bash
-docker run debian blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta
-
-docker run debianblastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta > out.blast
-
-docker run debian blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
-```
-
 * Using **Dockerfile.volume.stretch**, and tagged as blast-debian:stretch:
 
 ```bash
-docker run -v /db/test:/blastdb debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta
-
-docker run -v /db/test:/blastdb debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta > out.blast
-
-docker run -v /db/test:/blastdb debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
+docker run -v $PWD/test:/blastdb blast-debian:stretch blastp -query /blastdb/O75976.fasta -subject /blastdb/Q90240.fasta -out /blastdb/output.blast
 ```
+
+The `output.blast` should be created in your host directory ($PWD/test)
 
 ### 2.2.2. RStudio server example
 
